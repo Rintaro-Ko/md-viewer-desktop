@@ -1,0 +1,14 @@
+# 全リポジトリ共通のセキュリティ基準。検査内容は Rintaro-Ko/github-workflows の README「セキュリティ基準」を参照
+name: Security Baseline
+
+on:
+  pull_request:
+  push:
+    branches: [main, master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  security-baseline:
+    uses: Rintaro-Ko/github-workflows/.github/workflows/security-baseline.yml@main
