@@ -1,0 +1,10 @@
+{
+  "_comment": "各ツールの canary 期待ヒット数 (下限)。カウントは生のヒット数ではなく『ブロッキング』として数える値 (semgrep=ERROR severity のみ)。ネットワーク由来の脆弱性DBは日々増減し得るため厳密一致ではなく下限を要求する。",
+  "generated_at": "2026-12-20",
+  "semgrep": {
+    "expected_min": 2,
+    "basis": "flask_subprocess_injection_canary.py (subprocess-injection) + jwt_hardcoded_secret_canary.py (jwt-python-hardcoded-secret)。harness の vendored ルール (security/semgrep-rules/p-ci.yaml, 160 rules) で semgrep 1.190.0 により ERROR severity 2 件・errors[] 0 件を実測確認済み (2026-12-20、rk-recorder の canary と同一フィクスチャをバイト単位で流用、MANIFEST.sha256 のハッシュが一致)"
+  },
+  "_gitleaks_absent": "gitleaks の canary は意図的に置いていない。偽の秘密をコミットするには .githooks/pre-commit (gitleaks protect --staged + 独自 regex) の明示的な例外が必要で、rk-recorder / harness 側でも同じ理由で未解決。gitleaks の生存確認は harness の週次本番スキャンに委ねる。なお canary 2 ファイル自体は .githooks/pre-commit (gitleaks protect --staged / Slack・Google・OpenAI 系 regex) のどちらにも引っかからないことを 2026-12-20 に実測済み (no leaks found, exit 0) — ただしそれは『canary が秘密として検出されない』ことの確認であり、gitleaks 検出器自体の生存確認ではない点に注意。",
+  "_osv_absent": "md-viewer-desktop は npm (package-lock.json) に加え src-tauri/Cargo.lock を持つが、phase-vulnscan.sh の osv-scanner はいずれも対応する依存ファイルが変更された PR でのみ走る設計。canary liveness チェック (CANARY_HITS) は gitleaks/semgrep の検出結果のみを対象にしており、osv-scanner 自体に canary を要求する設計になっていない (lib/phase-vulnscan.sh 参照、2026-12-20 時点のソースで確認)。要求されていないものを『置いたふり』で追加しない。"
+}
