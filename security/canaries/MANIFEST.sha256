@@ -1,0 +1,2 @@
+0bae44484b6a3e92106896a77aa5495084e91b29624de46c94ebbb3d41d82474  semgrep/flask_subprocess_injection_canary.py
+9e95d23c421e470d358fce6811ab0c5390885dd64d082a20ff715deaaaf004b0  semgrep/jwt_hardcoded_secret_canary.py
